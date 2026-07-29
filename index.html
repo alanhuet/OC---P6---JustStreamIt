@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JustStreamIt - Vidéos à la demande</title>
+    <link href="style/style.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="header">
+        <img src="data/image1.png" width="127" height="94" alt="Logo">
+        <p class="titre">Vidéos à la demande</p>
+    </header>
+    
+    <main>
+        <section>
+            <h1>Meilleur film</h1>
+            <div class="meilleur-film">
+                <img id="best-movie-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="227" height="334" alt="Affiche du meilleur film">
+                <div class="bloc-mf1">
+                    <p id="best-movie-title" class="titre-mf">Chargement...</p>
+                    <p id="best-movie-summary" class="resume-mf">Chargement du résumé...</p>
+                    <div class="bloc-mf2">
+                        <a href="#" id="best-movie-btn" class="bouton-mf">Détails</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h1>Films les mieux notés</h1>
+            <div class="grille-films" id="grid-top-rated"></div>
+        </section>
+
+        <section>
+            <h1>Mystery</h1>
+            <div class="grille-films" id="grid-mystery"></div>
+        </section>
+
+        <section>
+            <h1>Science-Fiction</h1>
+            <div class="grille-films" id="grid-scifi"></div>
+        </section>
+        
+        <section>
+            <div class="selection">
+                <h1>Autres :</h1>
+                <select id="category-select-1"></select>
+            </div>
+            <div class="grille-films" id="dynamic-category-grid-1"></div>
+        </section>
+
+        <section>
+            <div class="selection">
+                <h1>Autres :</h1>
+                <select id="category-select-2"></select>
+            </div>
+            <div class="grille-films" id="dynamic-category-grid-2"></div>
+        </section>
+    </main>
+
+    <!-- FENÊTRE MODALE UNIFIÉE (PC / TABLETTE / MOBILE) -->
+    <div id="movie-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-container">
+            <!-- Croix rouge (Tablette / Mobile) -->
+            <button type="button" id="btn-modal-close-x" class="btn-close-x">&times;</button>
+            
+            <div class="modal-header-grid">
+                <div class="modal-info-left">
+                    <h2 id="modal-title" class="modal-title">-</h2>
+                    <p class="modal-line-meta" id="modal-year-genres">-</p>
+                    <p class="modal-line-meta" id="modal-rated-duration-countries">-</p>
+                    <p class="modal-line-meta"><b>IMDB score:</b> <span id="modal-imdb">-</span></p>
+                    <p class="modal-line-meta"><b>Recettes au box-office:</b> <span id="modal-boxoffice">-</span></p>
+                    
+                    <div class="modal-block-crew">
+                        <p class="label-bold">Réalisé par :</p>
+                        <p id="modal-directors">-</p>
+                    </div>
+                </div>
+                
+                <div class="modal-poster-right">
+                    <img id="modal-poster" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Affiche du film">
+                </div>
+            </div>
+
+            <div class="modal-synopsis">
+                <p id="modal-description">-</p>
+            </div>
+
+            <div class="modal-actors-block">
+                <p class="label-bold">Avec :</p>
+                <p id="modal-actors">-</p>
+            </div>
+
+            <!-- Bouton bas de page (Desktop) -->
+            <div class="modal-footer">
+                <button type="button" id="btn-modal-close" class="btn-close-red">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

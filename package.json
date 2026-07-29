@@ -1,0 +1,19 @@
+{
+  "name": "juststreamit",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "alan",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "http-server",
+    "lint": "eslint js/**/*.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.8.0",
+    "globals": "^17.8.0"
+  }
+}
