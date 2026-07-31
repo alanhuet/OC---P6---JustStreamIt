@@ -16,14 +16,14 @@ body {
     color: #000000;
 }
 
-h1 {
+h1, h2 {
     font-size: 48px;
     font-weight: 600;
 }
 
 @media screen and (max-width: 767px) {
 
-    h1 {
+    h1, h2 {
         width: 100%;
         text-align: center;
     }
@@ -316,7 +316,7 @@ h1 {
     }
 }
 
-.selection h1 {
+.selection h1, .selection h2 {
     margin: 0;
     padding: 0;
     line-height: 1;
