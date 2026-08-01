@@ -133,14 +133,16 @@ function configurerBoutonVoirPlus(conteneurGrille) {
 function genererCodeVignette(film) {
     const divVignette = document.createElement("div");
     divVignette.className = "vignette-film";
-    divVignette.style.backgroundImage = `url("${PLACEHOLDER_IMAGE}")`;
+
+    const urlImage = film.image_url || PLACEHOLDER_IMAGE;
+    divVignette.style.backgroundImage = `url("${urlImage}")`;
 
     if (film.image_url) {
         const testImage = new Image();
-        testImage.src = film.image_url;
-        testImage.onload = () => {
-            divVignette.style.backgroundImage = `url("${film.image_url}")`;
+        testImage.onerror= () => {
+            divVignette.style.backgroundImage = `url("${PLACEHOLDER_IMAGE}")`;
         };
+        testImage.src = film.image_url;
     }
 
     const divInfo = document.createElement("div");
