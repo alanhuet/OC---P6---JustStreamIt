@@ -246,6 +246,18 @@ function ouvrirModal(idFilm) {
             document.getElementById("modal-actors").innerText = film.actors ? film.actors.join(", ") : "-";
 
             modal.style.display = "flex";
+            
+            setTimeout(() => {
+                const boutonCroix = document.getElementById("btn-modal-close-x");
+                const boutonRouge = document.getElementById("btn-modal-close");
+
+                if (window.innerWidth < 1024 && boutonCroix) {
+                    boutonCroix.focus();
+                } else if (boutonRouge) {
+                    boutonRouge.focus();
+                }
+            }, 50); // délai de 50ms pour décaler le focus du temps de chargement de la fenetre modale
+
         })
         .catch(error => console.error("Erreur lors du chargement des détails du film :", error));
 }
